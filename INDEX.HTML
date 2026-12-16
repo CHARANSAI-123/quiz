@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Login Page</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    rel="stylesheet">
+
+    <style>
+
+    /* Reset CSS */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Body Background */
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+
+        background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+        url("back4.jpg") no-repeat center center;
+
+        background-size: cover;
+        padding: 20px;
+    }
+
+    /* Main Login Box */
+
+    .wrapper {
+        width: 420px;
+        max-width: 100%;
+
+        background: rgba(255,255,255,0.13);
+
+        border: 1px solid rgba(255,255,255,0.3);
+
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+
+        color: white;
+
+        border-radius: 20px;
+
+        padding: 40px;
+
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+        transition: 0.4s;
+    }
+
+    .wrapper:hover {
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    /* Heading */
+
+    .wrapper h1 {
+        font-size: 36px;
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .wrapper .subtitle {
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 30px;
+        color: #f1f1f1;
+    }
+
+    /* Input Box */
+
+    .input-box {
+        position: relative;
+        width: 100%;
+        height: 55px;
+        margin: 25px 0;
+    }
+
+    .input-box input {
+        width: 100%;
+        height: 100%;
+
+        background: rgba(255,255,255,0.9);
+
+        border: 2px solid transparent;
+        outline: none;
+
+        border-radius: 40px;
+
+        font-size: 15px;
+        color: #333;
+
+        padding: 15px 50px 15px 20px;
+
+        transition: 0.3s;
+    }
+
+    /* Input Focus */
+
+    .input-box input:focus {
+        border-color: #00d4ff;
+        box-shadow: 0 0 12px rgba(0,212,255,0.5);
+        background: white;
+    }
+
+    .input-box input::placeholder {
+        color: #777;
+    }
+
+    /* Input Icons */
+
+    .input-box i {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        font-size: 22px;
+        color: #555;
+    }
+
+    /* Remember and Forgot */
+
+    .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        font-size: 13px;
+        margin: 15px 5px 25px;
+    }
+
+    .remember-forgot label {
+        cursor: pointer;
+    }
+
+    .remember-forgot input {
+        accent-color: #00d4ff;
+        margin-right: 5px;
+    }
+
+    .remember-forgot a {
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .remember-forgot a:hover {
+        color: #00d4ff;
+        text-decoration: underline;
+    }
+
+    /* Login Button */
+
+    .btn {
+        width: 100%;
+        height: 50px;
+
+        background: linear-gradient(135deg, #00d4ff, #0072ff);
+
+        border: none;
+        outline: none;
+
+        border-radius: 40px;
+
+        cursor: pointer;
+
+        font-size: 16px;
+        color: white;
+        font-weight: 600;
+
+        letter-spacing: 1px;
+
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: linear-gradient(135deg, #0072ff, #00d4ff);
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 5px 20px rgba(0,212,255,0.4);
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    /* Register Link */
+
+    .register-link {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .register-link p {
+        color: white;
+    }
+
+    .register-link a {
+        color: #00d4ff;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+        transition: 0.3s;
+    }
+
+    .register-link a:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+
+    /* Responsive Design */
+
+    @media(max-width: 480px) {
+
+        .wrapper {
+            padding: 30px 22px;
+        }
+
+        .wrapper h1 {
+            font-size: 29px;
+        }
+
+        .remember-forgot {
+            font-size: 12px;
+        }
+
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <form method="post" enctype="multipart/form-data">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Please login to your account
+            </p>
+
+            <!-- Username -->
+
+            <div class="input-box">
+
+                <input type="text"
+                placeholder="Username"
+                name="usr"
+                autocomplete="username"
+                required>
+
+                <i class='bx bxs-user'></i>
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <input type="password"
+                placeholder="Password"
+                name="psw"
+                autocomplete="current-password"
+                required>
+
+                <i class='bx bxs-lock-alt'></i>
+
+            </div>
+
+            <!-- Remember and Forgot -->
+
+            <div class="remember-forgot">
+
+                <label>
+                    <input type="checkbox" name="remember">
+                    Remember Me
+                </label>
+
+                <a href="forgot.html">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <!-- Login Button -->
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+            <!-- Register Link -->
+
+            <div class="register-link">
+
+                <p>
+                    Don't have an account?
+
+                    <a href="registeru.html">
+                        Register
+                    </a>
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
